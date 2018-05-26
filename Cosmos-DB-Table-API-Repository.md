@@ -19,7 +19,7 @@ Cosmos DB Table API Repository has common library that communicates with Cosmos 
 The components of library are as shown below:
 
 **Cosmos DB Context**
-The recommendation is to use one _CloudTableClient_ per App Domain with appropriate settings of preferred locations and consistency Level. To support this, library provides _CosmosB cContext_. It is recommended to register the context as singleton in appropriate dependency containers. Below are the methods in Cosmos DB Context.
+The recommendation is to use one **_CloudTableClient_** per App Domain with appropriate settings of preferred locations and consistency Level. To support this, library provides _CosmosB cContext_. It is recommended to register the context as singleton in appropriate dependency containers. Below are the methods in Cosmos DB Context.
 
 | Method                                                                                       | Description   |
 | -------------------------------------------------------------------------------------------- |---------------|
