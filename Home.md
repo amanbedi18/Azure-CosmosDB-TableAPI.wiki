@@ -1,36 +1,31 @@
-# Document Db Data Access
+# Cosmos DB Table API Repository
 
 ## Introduction
-Document Db Data Access is a library which provides data store strategy for accessing document db. It provides common implementation to support any types of documents. Library also implements best practices to work with document db.
+Cosmos DB Table API Repository is a library which provides data store strategy for accessing cosmos db via the Table API. It provides seamless & managed way to perform CRUD operations on cosmos DB tables and query the same. The library also implements best practices to work with Table API.
 
 ## Architecture
-Document Db Deployment Manager has two components.
-* Common Library for document db data access.
-* Test Project
+Cosmos DB Table API Repository has two components.
+* Common Library for Cosmos DB Table API.
+* Test Project demonstrating the capabilities of the repository.
 
 ## Common Library
-Document Db Manager has common library that communicates with document db. It provides functionality to
-* Support different types of documents
-* Supports setting TTL for documents
-* ETAG usage while working with documents
-* Provides data store strategy for 
-* Querying Documents
-* Creating/Insert/Upsert Documents
-* Work with Stored Procedures
-* Issue Document Db Queries
-
-The Library uses Common Interface _IDocument_ which has common properties for document. Below is the interface definition
+Cosmos DB Table API Repository has common library that communicates with Cosmos DB. It provides functionality to
+* Define entities for Tables
+* Supports setting TTL for operations
+* Querying Tables
+* Creating/Insert/Upsert/Delete entities to tables
+* Create Table / Delete Table
 
 The components of library are as shown below:
 
-**Document Db Context**
-The recommendation is to use one Document Client per App Domain with appropriate settings of preferred locations and consistency Level. To support this, library provides document db context. It is recommended to register the context as singleton in appropriate dependency containers. Below are the methods in Document Db Context.
+**Cosmos DB Context**
+The recommendation is to use one CloudTableClient per App Domain with appropriate settings of preferred locations and consistency Level. To support this, library provides Cosmos DB context. It is recommended to register the context as singleton in appropriate dependency containers. Below are the methods in Cosmos DB Context.
 
 | Method                                                                                       | Description   |
 | -------------------------------------------------------------------------------------------- |:-------------:|
-| Task InitializeAsync(DocumentDbConfig documentDbConfig, bool disasterRecoverySupported)      | Initializes Document cient using config. Disaster Recovery Supported is used to indicate whether multiple regions are configured for document db account. |
-| CloudTableClient GetCloudTableClient()                                                       | Gets the document client. Throws error if initialization is done.|
-| CloudTable GetTable()                                                                        | Gets the document client. Throws error if initialization is done.|
+| Task InitializeAsync(DocumentDbConfig documentDbConfig, bool disasterRecoverySupported)      | Initializes CloudTableClient using config. Disaster Recovery Supported is used to indicate whether multiple regions are configured for Cosmos db account. |
+| CloudTableClient GetCloudTableClient()                                                       | Gets the Cosmos DB Cloud Table client. Throws error if initialization is not done.|
+| CloudTable GetTable()                                                                        | Gets the Cloud Table. Throws error if initialization is not done.|
 
 During _InitializeAsync_, below are the configurations used by default
 1. Direct TCP Connection Protocol
@@ -38,7 +33,7 @@ During _InitializeAsync_, below are the configurations used by default
 3. Retry Options as specified in Document Db Config
 4. Opens the client to avoid delay in first operation
 
-## Document Db Config
+## Cosmos Db Config
 Specifies the configuration to initialize document client. Following are properties.
 
 | Property                                                                                       | Description   |
@@ -53,27 +48,27 @@ Specifies the configuration to initialize document client. Following are propert
 | TableName                                                                                      | Specifies the table name|
 
 ## Data Store Strategy
-Library provides IDataStoreStrategy and DocumentDbDataStoreStrategyBase implementation to support any types of documents. DocumentDbDataStoreStrategy provides implementation to support any documents of type IDocument. It automatically generates Id and updates Created By, Created Date and Modified By for tracking purposes. It also promotes certain document properties like _ts as Last Modified Date once retrieved from document db. Data Store Strategy supports both Partitioned and Non-Partitioned collections. Query to document db depends on type of request. Below are the request options provided.
+Any C# Class can be treated as a table entity as long as it derives from Microsoft.Azure.CosmosDB.Table.TableEntity & initializes the _PartitionKey_ & _RowKey_ properties of the base class.The Repository. Query to Cosmos db depends on type of request. Below are the request options provided.
 
 | Method                                                                                       | Description   |
 | -------------------------------------------------------------------------------------------- |:-------------:|
-| Task<int> InsertTableEntityAsync(T tableEntity)                                              | Initializes Document cient using config. Disaster Recovery Supported is used to indicate whether multiple regions are configured for document db account. |
-| Task InsertTableEntitiesBatchAsync(List<T> tableEntities)                                    | Gets the document client. Throws error if initialization is done.|
-| Task<IEnumerable<T>> GetTableEntitiesByPartitionKeyAsync(string partitionKey)                | Gets the document client. Throws error if initialization is done.|
-| Task<IEnumerable<T>> GetTableEntitiesRangeInPartitionAsync(string partitionKey, string rowKey)| Gets the document client. Throws error if initialization is done.|
-| Task<T> GetTableEntityAsync(string partitionKey, string rowKey)                              | Gets the document client. Throws error if initialization is done.|
-| Task<IEnumerable<T>> GetTableEntityAsyncByRowKey(string rowKey)                              | Gets the document client. Throws error if initialization is done.|
-| Task RetrieveAndReplaceTableEntityAsync(string partitionKey, string rowKey, T updatedEntity) | Gets the document client. Throws error if initialization is done.|
-| Task<int> InsertOrReplaceTableEntityAsync(T updatedEntity)                                   | Gets the document client. Throws error if initialization is done.|
-| Task<IEnumerable<T>> GetTableEntitiesByQueryAsync(TableQuery<T> tableQuery)                  | Gets the document client. Throws error if initialization is done.|
-| Task<IEnumerable<T>> GetAllTableEntitiesAsync()                                              | Gets the document client. Throws error if initialization is done.|
-| Task<int> DeleteTableEntityAsync(string rowKey, string partitionKey)                         | Gets the document client. Throws error if initialization is done.|
-| Task<bool> DeleteTableAsync()                                                                | Gets the document client. Throws error if initialization is done.| 
+| Task<int> InsertTableEntityAsync(T tableEntity)                                              | Inserts the Table Entity. |
+| Task InsertTableEntitiesBatchAsync(List<T> tableEntities)                                    | Inserts a batch of Table Entities.|
+| Task<IEnumerable<T>> GetTableEntitiesByPartitionKeyAsync(string partitionKey)                | Gets Range of Table Entities by Partition Key.|
+| Task<IEnumerable<T>> GetTableEntitiesRangeInPartitionAsync(string partitionKey, string rowKey)| Gets Range of Table Entities by Partition Key & Row Key.|
+| Task<T> GetTableEntityAsync(string partitionKey, string rowKey)                              | Gets the Table Entity by Row Key & Partition Key.|
+| Task<IEnumerable<T>> GetTableEntityAsyncByRowKey(string rowKey)                              | Gets Range of Table Entities by Row Key.|
+| Task RetrieveAndReplaceTableEntityAsync(string partitionKey, string rowKey, T updatedEntity) | Retrieves a Table Entity via the provided Partition Key & Row Key & updates the same with the updated Table Entity.|
+| Task<int> InsertOrReplaceTableEntityAsync(T updatedEntity)                                   | Inserts or Replaces an Entity / existing Entity.|
+| Task<IEnumerable<T>> GetTableEntitiesByQueryAsync(TableQuery<T> tableQuery)                  | Gets Range of Table Entities via the provided TableQuery.|
+| Task<IEnumerable<T>> GetAllTableEntitiesAsync()                                              | Gets all Table Entities.|
+| Task<int> DeleteTableEntityAsync(string rowKey, string partitionKey)                         | Deletes Table Entity with provided Row Key & Partition Key.|
+| Task<bool> DeleteTableAsync()                                                                | Deletes the Table.| 
 
 ## Consistency Level
 Library Provides Specifying Consistency Level at
-* Client Level: Using Document Db Config
-* Request Level: With help of ConsistencyLevel property in Document Db Options
+* Client Level: Using Cosmos Db Config
+* Request Level: With help of ConsistencyLevel property in Cosmos Db Options
 
 ## Test Project
 Test Project has reference implementation of using library. The project
