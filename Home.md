@@ -26,20 +26,17 @@ The components of library are as shown below:
 **Document Db Context**
 The recommendation is to use one Document Client per App Domain with appropriate settings of preferred locations and consistency Level. To support this, library provides document db context. It is recommended to register the context as singleton in appropriate dependency containers. Below are the methods in Document Db Context.
 
-| Method        | Description   |
-| ------------- |:-------------:|
-| col 3 is      | right-aligned |
-| col 2 is      | centered      |
-| zebra stripes | are neat      |
+| Method                                                                                       | Description   |
+| -------------------------------------------------------------------------------------------- |:-------------:|
+| Task InitializeAsync(DocumentDbConfig documentDbConfig, bool disasterRecoverySupported)      | Initializes Document cient using config. Disaster Recovery Supported is used to indicate whether multiple regions are configured for document db account. |
+| CloudTableClient GetCloudTableClient()                                                       | centered      |
+| CloudTable GetTable()                                                                        | are neat      |
 
 
-Method
-Description
-Task InitializeAsync(DocumentDbConfig documentDbConfig, bool disasterRecoverySupported)
-Initializes Document Client using config. Disaster Recovery Supported is used to indicate whether multiple regions are configured for document db account.
-IDocumentClient GetDocumentClient()
+
+
 Gets the document client. Throws error if initialization is done.
-string GetDatabase()
+
 Gets the database name. Throws error if initialization is done.
 string GetCollection(string entityName)
 Gets the document collection from collection map. Refer to 1.2.1.1 for more details. Throws error if initialization is done.
