@@ -52,30 +52,24 @@ Specifies the configuration to initialize document client. Following are propert
 | Database                                                                                       | Specifies database |
 | TableName                                                                                      | Specifies the table name|
 
-Data Store Strategy
+## Data Store Strategy
 Library provides IDataStoreStrategy and DocumentDbDataStoreStrategyBase implementation to support any types of documents. DocumentDbDataStoreStrategy provides implementation to support any documents of type IDocument. It automatically generates Id and updates Created By, Created Date and Modified By for tracking purposes. It also promotes certain document properties like _ts as Last Modified Date once retrieved from document db. Data Store Strategy supports both Partitioned and Non-Partitioned collections. Query to document db depends on type of request. Below are the request options provided.
-Method
-Description
-Task<bool> DeleteAsync(object id)
-Deletes document using id specified
-Task<DocumentDbResource<TEntity>> GetByIdAsync(object id, DocumentDbOptions options)
-Gets the document using id and options specified
-Task<DocumentDbResource<TEntity>> GetByIdWithStoredProcedureAsync(object id, string storedProcedureName, DocumentDbOptions options)
-Gets the document using stored procedure and options specified
-Task<DocumentDbResource<TEntity>> GetByIdWithQueryAsync(string query, IDictionary<string, object> parameters, DocumentDbOptions options)
-Gets the document using SQL Query and options specified
-Task<bool> InsertAsync(TEntity entity, DocumentDbOptions options)
-Inserts the document
-Task<bool> UpsertAsync(TEntity entity, DocumentDbOptions options)
-Upserts the document
-Task<bool> UpdateAsync(TEntity entity, object id, DocumentDbOptions options)
-Updates the document
-Task<T> UpsertWithStoredProcedureAsync<T>(string storedProcedureName, DocumentDbOptions options, params dynamic[] inputParameters)
-Upserts the document with stored procedure
-Task<DocumentDbResource<IEnumerable<T>>> GetAsync<T>(string query, DocumentDbQueryOptions options)
-Used to query list of documents using query options
-Document Db Resource
-DocumentDbResource is common interface used to represent document db resource retrieved using Get Methods. Below is the interface specification.
+
+| Method                                                                                       | Description   |
+| -------------------------------------------------------------------------------------------- |:-------------:|
+| Task<int> InsertTableEntityAsync(T tableEntity)                                              | Initializes Document cient using config. Disaster Recovery Supported is used to indicate whether multiple regions are configured for document db account. |
+| Task InsertTableEntitiesBatchAsync(List<T> tableEntities)                                    | Gets the document client. Throws error if initialization is done.|
+| Task<IEnumerable<T>> GetTableEntitiesByPartitionKeyAsync(string partitionKey)                | Gets the document client. Throws error if initialization is done.|
+| Task<IEnumerable<T>> GetTableEntitiesRangeInPartitionAsync(string partitionKey, string rowKey)| Gets the document client. Throws error if initialization is done.|
+| Task<T> GetTableEntityAsync(string partitionKey, string rowKey)                | Gets the document client. Throws error if initialization is done.|
+| Task<IEnumerable<T>> GetTableEntityAsyncByRowKey(string rowKey)                | Gets the document client. Throws error if initialization is done.|
+| Task RetrieveAndReplaceTableEntityAsync(string partitionKey, string rowKey, T updatedEntity)                | Gets the document client. Throws error if initialization is done.|
+| Task<int> InsertOrReplaceTableEntityAsync(T updatedEntity)                | Gets the document client. Throws error if initialization is done.|
+| Task<IEnumerable<T>> GetTableEntitiesByQueryAsync(TableQuery<T> tableQuery)                | Gets the document client. Throws error if initialization is done.|
+| Task<IEnumerable<T>> GetAllTableEntitiesAsync()                | Gets the document client. Throws error if initialization is done.|
+| Task<int> DeleteTableEntityAsync(string rowKey, string partitionKey)                | Gets the document client. Throws error if initialization is done.|
+| Task<bool> DeleteTableAsync()                | Gets the document client. Throws error if initialization is done.|
+
 
 Consistency Level
 Library Provides Specifying Consistency Level at
