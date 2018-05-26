@@ -29,42 +29,29 @@ The recommendation is to use one Document Client per App Domain with appropriate
 | Method                                                                                       | Description   |
 | -------------------------------------------------------------------------------------------- |:-------------:|
 | Task InitializeAsync(DocumentDbConfig documentDbConfig, bool disasterRecoverySupported)      | Initializes Document cient using config. Disaster Recovery Supported is used to indicate whether multiple regions are configured for document db account. |
-| CloudTableClient GetCloudTableClient()                                                       | centered      |
-| CloudTable GetTable()                                                                        | are neat      |
+| CloudTableClient GetCloudTableClient()                                                       | Gets the document client. Throws error if initialization is done.|
+| CloudTable GetTable()                                                                        | Gets the document client. Throws error if initialization is done.|
 
+During _InitializeAsync_, below are the configurations used by default
+1. Direct TCP Connection Protocol
+2. Session as default Consistency Level in client
+3. Retry Options as specified in Document Db Config
+4. Opens the client to avoid delay in first operation
 
-
-
-Gets the document client. Throws error if initialization is done.
-
-Gets the database name. Throws error if initialization is done.
-string GetCollection(string entityName)
-Gets the document collection from collection map. Refer to 1.2.1.1 for more details. Throws error if initialization is done.
-During InitializeAsync, below are the configurations used by default
-Direct TCP Connection Protocol
-Session as default Consistency Level in client
-Retry Options as specified in Document Db Config
-Opens the client to avoid delay in first operation
-Document Db Config
+## Document Db Config
 Specifies the configuration to initialize document client. Following are properties.
-Property
-Description
-MediaRequestTimeOutInSeconds
-Specifies Media Request Time out for document client
-RequestTimeoutInSeconds
-Specifies request timeout
-MaxConnectionLimit
-Specifies maximum number of concurrent connections allowed for the target service endpoint in the Azure Cosmos Db database service.
-ConnectionString
-Specifies Connection String
-RetryCountOnThrottling
-Specifies Retry Count if a request is throttled
-RetryIntervalInSeconds
-Specifies Retry Interval if a request is throttled
-Database
-Specifies database
-CollectionMap
-Provides mapping between entity and Document Collection. Library supports sharing same document collection with multiple document entities (documents) which has same partition key and characteristics.
+
+| Property                                                                                       | Description   |
+| --------------------------------------------------------------------------------------------   |:-------------:|
+| MediaRequestTimeOutInSeconds                                                                   | Specifies Media Request Time out for document client |
+| RequestTimeoutInSeconds                                                                        | Specifies request timeout |
+| MaxConnectionLimit                                                                             | Specifies maximum number of concurrent connections allowed for the target service endpoint in the Azure Cosmos Db database service. |
+| ConnectionString                                                                               | Specifies Connection String |
+| RetryCountOnThrottling                                                                         | Specifies Retry Count if a request is throttled |
+| RetryIntervalInSeconds                                                                         | Specifies Retry Interval if a request is throttled |
+| Database                                                                                       | Specifies database |
+| TableName                                                                                      | Specifies the table name|
+
 Data Store Strategy
 Library provides IDataStoreStrategy and DocumentDbDataStoreStrategyBase implementation to support any types of documents. DocumentDbDataStoreStrategy provides implementation to support any documents of type IDocument. It automatically generates Id and updates Created By, Created Date and Modified By for tracking purposes. It also promotes certain document properties like _ts as Last Modified Date once retrieved from document db. Data Store Strategy supports both Partitioned and Non-Partitioned collections. Query to document db depends on type of request. Below are the request options provided.
 Method
