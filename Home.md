@@ -22,7 +22,7 @@ The components of library are as shown below:
 The recommendation is to use one _CloudTableClient_ per App Domain with appropriate settings of preferred locations and consistency Level. To support this, library provides _CosmosB cContext_. It is recommended to register the context as singleton in appropriate dependency containers. Below are the methods in Cosmos DB Context.
 
 | Method                                                                                       | Description   |
-| -------------------------------------------------------------------------------------------- |:-------------:|
+| -------------------------------------------------------------------------------------------- |---------------|
 | Task InitializeAsync(CosmosDbConfig cosmosDbConfig, bool disasterRecoverySupported)      | Initializes _CloudTableClient_ using config. Disaster Recovery Supported is used to indicate whether multiple regions are configured for Cosmos db account. |
 | CloudTableClient GetCloudTableClient()                                                       | Gets the Cosmos DB Cloud Table client. Throws error if initialization is not done.|
 | CloudTable GetTable()                                                                        | Gets the Cloud Table. Throws error if initialization is not done.|
@@ -37,8 +37,8 @@ During _InitializeAsync_, below are the configurations used by default
 Specifies the configuration to initialize _CloudTableClient_. Following are properties.
 
 | Property                                                                                       | Description   |
-| --------------------------------------------------------------------------------------------   |:-------------:|
-| MediaRequestTimeOutInSeconds                                                                   | Specifies Media Request Time out for document client |
+| --------------------------------------------------------------------------------------------   |---------------|
+| MediaRequestTimeOutInSeconds                                                                   | Specifies Media Request Time out for cosmos Db _CloudTableclient_ |
 | RequestTimeoutInSeconds                                                                        | Specifies request timeout |
 | MaxConnectionLimit                                                                             | Specifies maximum number of concurrent connections allowed for the target service endpoint in the Azure Cosmos Db database service. |
 | ConnectionString                                                                               | Specifies Connection String |
@@ -50,7 +50,7 @@ Specifies the configuration to initialize _CloudTableClient_. Following are prop
 Any C# Class can be treated as a table entity as long as it derives from _Microsoft.Azure.CosmosDB.Table.TableEntity_ & initializes the _PartitionKey_ & _RowKey_ properties of the base class.The Repository. Query to Cosmos db depends on type of request. Below are the request options provided.
 
 | Method                                                                                       | Description   |
-| -------------------------------------------------------------------------------------------- |:-------------:|
+| -------------------------------------------------------------------------------------------- |---------------|
 | Task<int> InsertTableEntityAsync(T tableEntity)                                              | Inserts the Table Entity. |
 | Task InsertTableEntitiesBatchAsync(List<T> tableEntities)                                    | Inserts a batch of Table Entities.|
 | Task<IEnumerable<T>> GetTableEntitiesByPartitionKeyAsync(string partitionKey)                | Gets Range of Table Entities by Partition Key.|
