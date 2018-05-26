@@ -30,7 +30,7 @@ The recommendation is to use one _CloudTableClient_ per App Domain with appropri
 During _InitializeAsync_, below are the configurations used by default
 1. Direct TCP Connection Protocol
 2. Session as default Consistency Level in client
-3. Retry Options as specified in _Cosmo sD bConfig_
+3. Retry Options as specified in _CosmosDbConfig_
 4. Opens the client to avoid delay in first operation
 
 ## Cosmos Db Config
