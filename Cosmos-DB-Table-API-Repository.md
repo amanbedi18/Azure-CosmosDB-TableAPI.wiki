@@ -18,7 +18,7 @@ Cosmos DB Table API Repository has common library that communicates with Cosmos 
 
 The components of library are as shown below:
 
-**Cosmos DB Context**
+### Cosmos DB Context
 The recommendation is to use one **_CloudTableClient_** per App Domain with appropriate settings of preferred locations and consistency Level. To support this, library provides **_CosmosDbContext_**. It is recommended to register the context as singleton in appropriate dependency containers. Below are the methods in Cosmos DB Context.
 
 | Method                                                                                       | Description   |
@@ -33,7 +33,7 @@ During **_InitializeAsync_**, below are the configurations used by default
 3. Retry Options as specified in **_CosmosDbConfig_**
 4. Opens the client to avoid delay in first operation
 
-## Cosmos Db Config
+###  Cosmos Db Config
 Specifies the configuration to initialize **_CloudTableClient_**. Following are properties.
 
 | Property                                                                                       | Description   |
