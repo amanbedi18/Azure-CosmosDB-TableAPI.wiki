@@ -73,5 +73,5 @@ Library Provides Specifying Consistency Level at
 The Project CosmosTableStore is a console application that has reference implementation of using library. The project
 Provides approach of defining custom table entity. **_CustomerEntity_** is defined that inherits from **_Microsoft.Azure.CosmosDB.Table.TableEntity_**
 * Creates **_CosmosDbContext_** using provided **_CosmosDbConfig_** (ensure to replace the **_ConnectionString_** & **_TableName_** properties to actual values in object initializer)
-* Invokes Insert/Insert in batch/Update/Upsert/Retrieve entities by various options/Delete entity Operations from cosmos Db Tables.
+* Invokes Insert/Insert in batch/Update/Upsert/Retrieve entities by various options/Delete entity Operations from cosmos Db Tables by initializing **_TableStorageRepository_** by the **_CosmosDbContext_** & calling the implemented methods.
 * Implementation to retrieve range of Table Entities using **_TableQuery_** & **_ContinuationToken_**
