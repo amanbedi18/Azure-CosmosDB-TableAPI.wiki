@@ -61,23 +61,23 @@ Library provides IDataStoreStrategy and DocumentDbDataStoreStrategyBase implemen
 | Task InsertTableEntitiesBatchAsync(List<T> tableEntities)                                    | Gets the document client. Throws error if initialization is done.|
 | Task<IEnumerable<T>> GetTableEntitiesByPartitionKeyAsync(string partitionKey)                | Gets the document client. Throws error if initialization is done.|
 | Task<IEnumerable<T>> GetTableEntitiesRangeInPartitionAsync(string partitionKey, string rowKey)| Gets the document client. Throws error if initialization is done.|
-| Task<T> GetTableEntityAsync(string partitionKey, string rowKey)                | Gets the document client. Throws error if initialization is done.|
-| Task<IEnumerable<T>> GetTableEntityAsyncByRowKey(string rowKey)                | Gets the document client. Throws error if initialization is done.|
-| Task RetrieveAndReplaceTableEntityAsync(string partitionKey, string rowKey, T updatedEntity)                | Gets the document client. Throws error if initialization is done.|
-| Task<int> InsertOrReplaceTableEntityAsync(T updatedEntity)                | Gets the document client. Throws error if initialization is done.|
-| Task<IEnumerable<T>> GetTableEntitiesByQueryAsync(TableQuery<T> tableQuery)                | Gets the document client. Throws error if initialization is done.|
-| Task<IEnumerable<T>> GetAllTableEntitiesAsync()                | Gets the document client. Throws error if initialization is done.|
-| Task<int> DeleteTableEntityAsync(string rowKey, string partitionKey)                | Gets the document client. Throws error if initialization is done.|
-| Task<bool> DeleteTableAsync()                | Gets the document client. Throws error if initialization is done.|
+| Task<T> GetTableEntityAsync(string partitionKey, string rowKey)                              | Gets the document client. Throws error if initialization is done.|
+| Task<IEnumerable<T>> GetTableEntityAsyncByRowKey(string rowKey)                              | Gets the document client. Throws error if initialization is done.|
+| Task RetrieveAndReplaceTableEntityAsync(string partitionKey, string rowKey, T updatedEntity) | Gets the document client. Throws error if initialization is done.|
+| Task<int> InsertOrReplaceTableEntityAsync(T updatedEntity)                                   | Gets the document client. Throws error if initialization is done.|
+| Task<IEnumerable<T>> GetTableEntitiesByQueryAsync(TableQuery<T> tableQuery)                  | Gets the document client. Throws error if initialization is done.|
+| Task<IEnumerable<T>> GetAllTableEntitiesAsync()                                              | Gets the document client. Throws error if initialization is done.|
+| Task<int> DeleteTableEntityAsync(string rowKey, string partitionKey)                         | Gets the document client. Throws error if initialization is done.|
+| Task<bool> DeleteTableAsync()                                                                | Gets the document client. Throws error if initialization is done.| 
 
-
-Consistency Level
+## Consistency Level
 Library Provides Specifying Consistency Level at
-Client Level: Using Document Db Config
-Request Level: With help of ConsistencyLevel property in Document Db Options
-Test Project
+* Client Level: Using Document Db Config
+* Request Level: With help of ConsistencyLevel property in Document Db Options
+
+## Test Project
 Test Project has reference implementation of using library. The project
 Provides approach of defining custom document entities. Test Entity is defined that inherits from IDocument
-Creates document context using config
-Invokes Create/Update/Retrieve Operations from document db
-Reference implementation to retrieve page of documents using cross partition query
+* Creates document context using config
+* Invokes Create/Update/Retrieve Operations from document db
+* Reference implementation to retrieve page of documents using cross partition query
